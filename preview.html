@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Convite Especial</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: pink;
+        overflow: hidden;
+    }
+
+    .hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: subir 6s linear infinite;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .box {
+        z-index: 1;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .sim {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    .nao {
+        background-color: #ccc;
+        position: absolute;
+    }
+
+    .mensagem {
+        display: none;
+        font-size: 22px;
+        color: #ff4d6d;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="box" id="box">
+    <h2>Fernanda, você aceita sair comigo? 💖</h2>
+    <button class="sim" onclick="aceitou()">Sim</button>
+    <button class="nao" id="nao">Não</button>
+
+    <div class="mensagem" id="msg">
+        💕 Fernanda, você fez meu dia mais feliz! 💕<br>
+        Mal posso esperar por esse momento com você! 💘
+    </div>
+</div>
+
+<script>
+function aceitou() {
+    document.getElementById("msg").style.display = "block";
+}
+
+const botaoNao = document.getElementById("nao");
+const box = document.getElementById("box");
+
+botaoNao.addEventListener("mouseover", () => {
+    const largura = box.clientWidth - botaoNao.clientWidth;
+    const altura = box.clientHeight - botaoNao.clientHeight;
+
+    const novoX = Math.random() * largura;
+    const novoY = Math.random() * altura;
+
+    botaoNao.style.left = novoX + "px";
+    botaoNao.style.top = novoY + "px";
+});
+
+/* Corações */
+function criarCoracoes() {
+    const container = document.getElementById("hearts");
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        container.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+
+criarCoracoes();
+</script>
+
+</body>
+</html>
